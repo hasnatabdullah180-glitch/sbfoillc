@@ -1,45 +1,41 @@
-# SBFOI Business Solutions Website
+# SBFOI LLC Corporate Website
 
-Brand direction: balanced digital agency + e-commerce consulting, targeting the United States first and expanding internationally over time.
-
-Public-facing brand: **SBFOI Business Solutions**  
-Business inquiry email: **sbfoiweb@gmail.com**
-
-A responsive Next.js website for SBFOI LLC, positioned as a digital business, e-commerce consulting and global commerce solutions company.
+Next.js 14 (App Router) + React + Tailwind CSS. No other runtime dependencies.
 
 ## Run locally
-1. Install Node.js 20 or newer.
-2. Run `npm install`.
-3. Copy `.env.example` to `.env.local` and update values if you want email delivery.
-4. Run `npm run dev` and open http://localhost:3000.
 
-## Deploy to Vercel
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+```
+
+## Deploy (GitHub → Vercel)
+
 1. Push this folder to a GitHub repository.
-2. Import the repository at https://vercel.com/new.
-3. Deploy using the default Next.js settings.
-4. Add environment variables from `.env.example` in Vercel Project Settings.
-5. Connect your domain in Vercel.
+2. In Vercel: **Add New → Project**, import the repo. Framework is auto-detected as Next.js. Click **Deploy**.
+3. After you connect your domain, update `url` in `lib/site.js` (used for SEO, sitemap and robots).
 
-## Contact form
-The contact form uses `/api/contact`. To send email, configure a Resend API key and a verified sender domain. Without configuration, the form provides a clear email fallback instead of pretending the message was sent.
+## Things to review before going live
 
-## Before publishing
-- Verify the exact legal entity name against the filed New Mexico formation documents.
-- Replace `sbfoiweb@gmail.com` with your active business email if needed.
-- Confirm your domain and social links.
-- Review service scope, prices, privacy policy and terms with appropriate professional advice.
-- Only publish services that you can actually deliver. Pricing is illustrative starting pricing, not a binding quote.
-- Do not present the registered/principal address as a staffed office unless that is accurate.
+- `lib/site.js`: confirm company details and set the real domain in `url`.
+- Privacy Policy and Terms are general templates. Have them reviewed by a qualified attorney.
+- Add a business mailing address / phone only if you have real ones. None are invented here.
+- Imagery uses original SVG illustrations. Replace with licensed photos in `/public` if you wish.
 
+## Contact form backend
 
-## Finalized brand direction
-- Public brand: SBFOI Business Solutions
-- Business focus: digital services and e-commerce equally
-- Initial target market: United States; international markets later
-- Contact inbox: sbfoiweb@gmail.com
+The form on `/contact` has **no backend**: it opens the visitor's email app with a pre-filled message to `sbfoiweb@gmail.com`. To receive submissions directly on the site, you need one of:
 
-## Important production setup
-- In Vercel, set `CONTACT_TO_EMAIL=sbfoiweb@gmail.com`.
-- Configure `RESEND_API_KEY` and a verified sender address/domain in `CONTACT_FROM_EMAIL`. The recipient can be a Gmail inbox; the sender should be a domain you control and have verified with your email provider.
-- Set `NEXT_PUBLIC_SITE_URL` to your actual deployed domain.
-- Replace the placeholder domain in metadata when the domain is selected.
+- A form service (Formspree, Web3Forms, Basin): create a free form, then `POST` to its endpoint from `components/ContactForm.js`.
+- Or a Next.js route handler (`app/api/contact/route.js`) that sends mail through a provider such as Resend, using an API key stored in Vercel environment variables.
+
+## Structure
+
+```
+app/            pages (/, /about, /our-business, /wholesale-ecommerce,
+                /business-consulting, /contact, /privacy-policy, /terms)
+components/     Header, Footer, CTA, cards, ContactForm, Logo, icons
+lib/site.js     company data and navigation
+public/logo.png your logo (cropped, transparent background)
+```
